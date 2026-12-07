@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrimeLedger | Chartered Accountancy Firm</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+:root{--navy:#0f2a44;--gold:#c9a227;--light:#f4f6f8;--white:#fff;--grey:#6b7a8a}
+body{background:var(--light);color:#222;line-height:1.6}
+a{text-decoration:none;color:inherit}
+.container{max-width:1100px;margin:auto;padding:0 20px}
+/* HEADER */
+header{background:var(--navy);color:var(--white);padding:15px 0;position:sticky;top:0;z-index:100}
+.nav{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:24px;font-weight:800}.logo span{color:var(--gold)}
+nav ul{display:flex;gap:25px;list-style:none}
+nav ul li{cursor:pointer;font-weight:600}
+nav ul li:hover{color:var(--gold)}
+.btn{background:var(--gold);color:#000;padding:10px 18px;border-radius:6px;font-weight:700;border:none;cursor:pointer}
+#menuBtn{display:none;font-size:26px;background:none;border:none;color:#fff;cursor:pointer}
+/* HERO */
+.hero{background:linear-gradient(rgba(15,42,68,.92),rgba(15,42,68,.92)),url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1200');background-size:cover;color:#fff;padding:70px 0}
+.hero h1{font-size:42px;line-height:1.2;max-width:600px}
+.hero h1 span{color:var(--gold)}
+.hero p{max-width:550px;margin:15px 0 25px;color:#dbe4ec}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-outline{background:transparent;border:2px solid #fff;color:#fff;padding:10px 18px;border-radius:6px;font-weight:700;cursor:pointer}
+.trust{display:flex;gap:20px;margin-top:30px;flex-wrap:wrap}
+.trust div{background:rgba(255,255,255,.12);padding:12px 18px;border-radius:8px}
+.trust b{font-size:22px;display:block}
+/* SECTIONS */
+section{padding:55px 0}
+.section-title{text-align:center;margin-bottom:30px}
+.section-title small{color:var(--gold);letter-spacing:2px;font-weight:800;text-transform:uppercase}
+.section-title h2{font-size:32px;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--white);padding:25px;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+.card h3{color:var(--navy);margin:10px 0}
+.card p{color:var(--grey);font-size:14.5px}
+.icon{font-size:32px}
+.price{font-size:22px;color:var(--gold);font-weight:800;margin-top:10px}
+/* ABOUT */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.about img{width:100%;border-radius:12px}
+.about ul{list-style:none;margin-top:15px}
+.about li{margin:8px 0}.about li::before{content:"✔ ";color:var(--gold);font-weight:800}
+/* TEAM */
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}
+.member{background:#fff;padding:20px;border-radius:12px}
+.member img{width:90px;height:90px;border-radius:50%;object-fit:cover}
+.member small{color:var(--grey)}
+/* CALCULATOR + FAQ */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.box{background:#fff;padding:25px;border-radius:12px}
+input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:6px}
+.faq-item{border-bottom:1px solid #eee;padding:12px 0;cursor:pointer}
+.faq-item p{display:none;color:var(--grey);margin-top:6px}
+.faq-item.active p{display:block}
+#calcResult{font-weight:800;color:var(--navy);margin-top:10px}
+/* TESTIMONIAL */
+.testi{background:var(--navy);color:#fff;text-align:center;border-radius:12px;padding:35px}
+.testi p{font-size:18px;font-style:italic;max-width:700px;margin:10px auto}
+#testiBtns button{margin:8px;padding:8px 14px;border-radius:20px;border:none;cursor:pointer}
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+#formMsg{margin-top:10px;font-weight:700}
+footer{background:#0a1e32;color:#cbd6e2;text-align:center;padding:25px;margin-top:20px}
+footer a{color:var(--gold)}
+@media(max-width:768px){
+  .grid,.team,.split,.about,.contact-grid{grid-template-columns:1fr}
+  nav ul{display:none;flex-direction:column;background:var(--navy);position:absolute;top:60px;right:0;width:220px;padding:20px}
+  nav ul.show{display:flex}
+  #menuBtn{display:block}
+  .hero h1{font-size:32px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo">Prime<span>Ledger</span> <small style="font-size:12px;color:#cbd6e2">CHARTERED ACCOUNTANTS</small></div>
+    <nav>
+      <button id="menuBtn" onclick="toggleMenu()">☰</button>
+      <ul id="navLinks">
+        <li onclick="scrollToId('home')">Home</li>
+        <li onclick="scrollToId('services')">Services</li>
+        <li onclick="scrollToId('about')">About / Expertise</li>
+        <li onclick="scrollToId('resources')">Resources</li>
+        <li onclick="scrollToId('contact')">Enquiry</li>
+      </ul>
+    </nav>
+    <button class="btn" onclick="scrollToId('contact')">Book Consultation</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container">
+    <small style="color:#c9a227;letter-spacing:2px;font-weight:800">TRUSTED • PROFESSIONAL • COMPLIANT</small>
+    <h1>Expert Accounting For <span> Growing Businesses</span></h1>
+    <p>A professional chartered accountancy firm helping businesses with tax, audit, bookkeeping and financial advice. Clear reports. No hidden charges. 100% compliant.</p>
+    <div class="hero-btns">
+      <button class="btn" onclick="scrollToId('contact')">Get Free Consultation →</button>
+      <button class="btn-outline" onclick="scrollToId('services')">Explore Services</button>
+    </div>
+    <div class="trust">
+      <div><b>250+</b> Clients Served</div>
+      <div><b>12+ Years</b> Experience</div>
+      <div><b>98%</b> Client Satisfaction</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="section-title"><small>Our Services</small><h2>What We Do For You</h2><p style="color:#6b7a8a">Choose a service, we handle the rest.</p></div>
+    <div style="text-align:center;margin-bottom:20px">
+      <button class="btn" onclick="filterServices('all')">All</button>
+      <button class="btn-outline" style="color:#0f2a44;border-color:#0f2a44" onclick="filterServices('tax')">Tax</button>
+      <button class="btn-outline" style="color:#0f2a44;border-color:#0f2a44" onclick="filterServices('audit')">Audit</button>
+      <button class="btn-outline" style="color:#0f2a44;border-color:#0f2a44" onclick="filterServices('book')">Bookkeeping</button>
+    </div>
+    <div class="grid" id="servicesGrid">
+      <div class="card" data-cat="tax"><div class="icon">🧾</div><h3>Tax Planning & Filing</h3><p>Company tax, VAT, PAYE, personal tax. We file on time and help you save legally.</p><div class="price">From ₦50,000</div><br><button class="btn" onclick="enquire('Tax Planning & Filing')">Enquire</button></div>
+      <div class="card" data-cat="audit"><div class="icon">🔍</div><h3>Audit & Assurance</h3><p>Independent audit, internal audit and financial statement review for trust and compliance.</p><div class="price">From ₦150,000</div><br><button class="btn" onclick="enquire('Audit & Assurance')">Enquire</button></div>
+      <div class="card" data-cat="book"><div class="icon">📚</div><h3>Bookkeeping</h3><p>Daily records, bank reconciliation, payroll and monthly reports. Clean books every month.</p><div class="price">From ₦30,000 / month</div><br><button class="btn" onclick="enquire('Bookkeeping')">Enquire</button></div>
+      <div class="card" data-cat="tax"><div class="icon">💼</div><h3>Business Registration (CAC)</h3><p>Register Business Name, Ltd, NGO. We handle CAC, TIN and SCUML for you.</p><div class="price">From ₦75,000</div><br><button class="btn" onclick="enquire('Business Registration')">Enquire</button></div>
+      <div class="card" data-cat="audit"><div class="icon">📊</div><h3>Financial Advisory</h3><p>Budgeting, cashflow, loan application support and business growth advice.</p><div class="price">From ₦80,000</div><br><button class="btn" onclick="enquire('Financial Advisory')">Enquire</button></div>
+      <div class="card" data-cat="book"><div class="icon">👥</div><h3>Payroll & HR Support</h3><p>Salary calculation, payslips, pension, NHIS and staff compliance.</p><div class="price">From ₦25,000 / month</div><br><button class="btn" onclick="enquire('Payroll')">Enquire</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / EXPERTISE -->
+<section id="about" style="background:#fff">
+  <div class="container about">
+    <img src="https://images.unsplash.com/photo-1554224154-26032ffc0d07?w=800" alt="Accountants working">
+    <div>
+      <small style="color:#c9a227;font-weight:800;letter-spacing:2px">ABOUT US / EXPERTISE</small>
+      <h2 style="color:#0f2a44;font-size:32px">Why Businesses Trust PrimeLedger</h2>
+      <p style="color:#6b7a8a;margin-top:10px">We are a team of Chartered Accountants (ICAN / ACCA) with experience in SMEs, NGOs, schools, churches, fintech and retail businesses across Nigeria.</p>
+      <ul>
+        <li>Licensed Chartered Accountants</li>
+        <li>On-time filing - no FIRS / LIRS penalties</li>
+        <li>Transparent pricing - no hidden charges</li>
+        <li>Monthly reports you can understand</li>
+        <li>Data is private & secure</li>
+      </ul>
+      <br><button class="btn" onclick="scrollToId('team')">Meet Our Team ↓</button>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="container">
+    <div class="section-title"><small>Our Expertise</small><h2>Meet Our Experts</h2></div>
+    <div class="team">
+      <div class="member"><img src="https://i.pravatar.cc/150?img=12"><h3>Mr. Friday Stephen</h3><small>Managing Partner - FCA, ICAN</small><p style="font-size:14px;color:#6b7a8a;margin-top:8px">15 years in Audit, Tax & Advisory</p></div>
+      <div class="member"><img src="https://i.pravatar.cc/150?img=32"><h3>Mrs. Adaeze Okonkwo</h3><small>Head of Tax - ACA</small><p style="font-size:14px;color:#6b7a8a;margin-top:8px">Expert in FIRS, LIRS & VAT</p></div>
+      <div class="member"><img src="https://i.pravatar.cc/150?img=56"><h3>Mr. Chinedu Eze</h3><small>Head of Bookkeeping</small><p style="font-size:14px;color:#6b7a8a;margin-top:8px">QuickBooks, Sage & Excel Expert</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESOURCES + CALCULATOR + FAQ -->
+<section id="resources" style="background:#fff">
+  <div class="container">
+    <div class="section-title"><small>Resources</small><h2>Tools & Guides</h2></div>
+    <div class="split">
+      <div class="box">
+        <h3>🧮 Tax Estimator (JavaScript)</h3>
+        <p style="color:#6b7a8a;font-size:14px">Enter your monthly income to estimate tax.</p>
+        <label>Monthly Income (₦)</label>
+        <input type="number" id="income" placeholder="e.g. 500000">
+        <label>Business Type</label>
+        <select id="bizType"><option value="0.10">Small Business - 10%</option><option value="0.20">Company - 20%</option><option value="0.30">Large Company - 30%</option></select>
+        <button class="btn" onclick="calculateTax()">Calculate Tax</button>
+        <div id="calcResult"></div>
+        <hr style="margin:18px 0">
+        <h3>📥 Free Downloads</h3>
+        <p>✔ <a href="#" onclick="alert('Guide will download in real project')">2026 Tax Guide PDF</a></p>
+        <p>✔ <a href="#" onclick="alert('Checklist will download in real project')">CAC Registration Checklist</a></p>
+        <p>✔ <a href="#" onclick="alert('Template will download in real project')">Monthly Bookkeeping Template (Excel)</a></p>
+      </div>
+      <div class="box">
+        <h3>❓ Frequently Asked Questions</h3>
+        <div class="faq-item" onclick="this.classList.toggle('active')"><b>How much do you charge? +</b><p>Our prices start from ₦25,000 per month for bookkeeping and ₦50,000 for tax filing. You get a quote before we start.</p></div>
+        <div class="faq-item" onclick="this.classList.toggle('active')"><b>Do you work with small businesses? +</b><p>Yes. 70% of our clients are SMEs, startups, schools and churches.</p></div>
+        <div class="faq-item" onclick="this.classList.toggle('active')"><b>Can you help me avoid FIRS penalty? +</b><p>Yes. We file your returns on time and remind you before deadlines.</p></div>
+        <div class="faq-item" onclick="this.classList.toggle('active')"><b>Do you work online? +</b><p>Yes. We work with clients in Abuja, Lagos, Port Harcourt and all over Nigeria via WhatsApp, Zoom and email.</p></div>
+        <br>
+        <h3>📰 Latest Insights</h3>
+        <p style="font-size:14px;color:#6b7a8a">• 5 Tax Mistakes SMEs Make in 2026<br>• How to Keep Clean Books Without Stress<br>• CAC: Business Name vs Limited Company?</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section>
+  <div class="container">
+    <div class="testi">
+      <h2>What Our Clients Say</h2>
+      <p id="testiText">"PrimeLedger saved my business from FIRS penalty. They are fast, honest and very professional."</p>
+      <b id="testiName">— Mrs. Blessing, CEO - Blessing Stores, Abuja</b>
+      <div id="testiBtns"><button onclick="prevTesti()">← Prev</button><button onclick="nextTesti()">Next →</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / ENQUIRY -->
+<section id="contact">
+  <div class="container">
+    <div class="section-title"><small>Enquiries</small><h2>Send Us An Enquiry</h2><p style="color:#6b7a8a">We reply within 24 hours.</p></div>
+    <div class="contact-grid">
+      <div class="box">
+        <h3>📍 Contact Info</h3>
+        <p><b>Address:</b> Suite 12, Prime Plaza, Central Area, Abuja</p>
+        <p><b>Phone:</b> 09164214554</p>
+        <p><b>Email:</b> hello@primeledger.ng</p>
+        <p><b>Hours:</b> Mon - Fri: 8am - 5pm, Sat: 9am - 1pm</p>
+        <br>
+        <button class="btn" style="background:#25D366" onclick="window.open('https://wa.me/2349164214554?text=Hello PrimeLedger, I need accounting help','_blank')">💬 Chat on WhatsApp</button>
+      </div>
+      <div class="box">
+        <h3>Enquiry Form</h3>
+        <form onsubmit="submitForm(event)">
+          <input type="text" id="name" placeholder="Your Full Name *">
+          <input type="tel" id="phone" placeholder="Phone Number * e.g. 09164214554">
+          <input type="email" id="email" placeholder="Email Address">
+          <select id="service">
+            <option>Tax Planning & Filing</option>
+            <option>Audit & Assurance</option>
+            <option>Bookkeeping</option>
+            <option>Business Registration (CAC)</option>
+            <option>Financial Advisory</option>
+            <option>Payroll & HR Support</option>
+          </select>
+          <textarea id="message" rows="4" placeholder="Tell us what you need..."></textarea>
+          <button class="btn" type="submit" style="width:100%">Send Enquiry →</button>
+          <div id="formMsg"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><b>PrimeLedger</b> - Chartered Accountancy Firm | © 2026 All Rights Reserved</p>
+  <p><a href="#">Privacy Policy</a> | <a href="#">Terms</a> | <a href="#">SIWES Project by Friday God'swill Stephen - 24/SEN/093</a></p>
+  <p style="margin-top:10px;font-size:13px">This is a student project website for SIWES Final Project - Chartered Accountancy Website</p>
+</footer>
+
+<script>
+// JAVASCRIPT STARTS HERE
+
+// 1. Mobile Menu
+function toggleMenu(){
+  document.getElementById('navLinks').classList.toggle('show');
+}
+// 2. Smooth Scroll
+function scrollToId(id){
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+  document.getElementById('navLinks').classList.remove('show');
+}
+// 3. Filter Services
+function filterServices(cat){
+  let cards = document.querySelectorAll('#servicesGrid .card');
+  cards.forEach(c=>{
+    if(cat==='all' || c.dataset.cat===cat){ c.style.display='block'; }
+    else { c.style.display='none'; }
+  });
+}
+// 4. Enquire Button - auto fill form
+function enquire(serviceName){
+  document.getElementById('service').value = serviceName;
+  scrollToId('contact');
+  alert(serviceName + " selected. Please fill the enquiry form below.");
+}
+// 5. Tax Calculator
+function calculateTax(){
+  let income = Number(document.getElementById('income').value);
+  let rate = Number(document.getElementById('bizType').value);
+  if(!income || income<=0){ document.getElementById('calcResult').innerText = "Please enter a valid income."; return; }
+  let tax = income * rate;
+  let takeHome = income - tax;
+  document.getElementById('calcResult').innerHTML = "Estimated Monthly Tax: ₦" + tax.toLocaleString() + "<br>Take Home: ₦" + takeHome.toLocaleString() + "<br><small>This is an estimate only.</small>";
+}
+// 6. Testimonials Slider
+let testimonials = [
+  {text:"\"PrimeLedger saved my business from FIRS penalty. They are fast, honest and very professional.\"", name:"— Mrs. Blessing, CEO - Blessing Stores, Abuja"},
+  {text:"\"My books are now clean every month. I can see my profit clearly. Best decision I made.\"", name:"— Mr. Chuka, Owner - Chuka Logistics, Lagos"},
+  {text:"\"They registered my company in 2 weeks and handled my TIN. Very reliable.\"", name:"— Miss Fatima, Founder - Fatima Fashion, Kano"}
+];
+let testiIndex = 0;
+function showTesti(){
+  document.getElementById('testiText').innerText = testimonials[testiIndex].text;
+  document.getElementById('testiName').innerText = testimonials[testiIndex].name;
+}
+function nextTesti(){ testiIndex = (testiIndex+1)%testimonials.length; showTesti(); }
+function prevTesti(){ testiIndex = (testiIndex-1+testimonials.length)%testimonials.length; showTesti(); }
+setInterval(nextTesti, 6000); // auto change every 6 seconds
+
+// 7. Form Validation
+function submitForm(e){
+  e.preventDefault();
+  let name = document.getElementById('name').value.trim();
+  let phone = document.getElementById('phone').value.trim();
+  let service = document.getElementById('service').value;
+  let msg = document.getElementById('formMsg');
+  if(name.length < 3){ msg.style.color='red'; msg.innerText='Please enter your full name.'; return; }
+  if(phone.length < 10){ msg.style.color='red'; msg.innerText='Please enter a valid phone number.'; return; }
+  msg.style.color='green';
+  msg.innerText = "Thank you " + name + "! Your enquiry for " + service + " has been received. We will call you on " + phone + " within 24 hours.";
+  // Clear form
+  document.querySelector('form').reset();
+}
+console.log("PrimeLedger website loaded successfully!");
+</script>
+</body>
+</html>
